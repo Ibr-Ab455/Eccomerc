@@ -3,6 +3,8 @@ import { db } from "../db/index.js"
 import { usersTable } from "../db/schema/user.schema.js"
 import bcrypt from "bcrypt"
 
+import { generateToken } from "../ulist/generate.js";
+
 //register
 export const userRegister = async(req, res) => {
  try{
@@ -65,6 +67,17 @@ export const userLogin = async(req, res) => {
     })
   }
 
+  const token = generateToken(user.id);
+
+  res.cookie("accessToken", token, {
+   httpOnly: true,
+   secure: true,
+   sameSite: "lax",
+   maxAge: 7 * 24 * 60 * 60 * 1000,
+  });
+
+  
+
   res.status(200).json({
   sucess: true,
   message: "Login successfully",
@@ -72,7 +85,9 @@ export const userLogin = async(req, res) => {
     id: user.id,
     fullName: user.fullName,
     email: user.email
-  }
+  },
+
+  token
   })
 
  }catch(error){
