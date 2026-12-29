@@ -1,13 +1,13 @@
 import express from "express"
 import chalk from "chalk"
 import { db } from "./db/index.js";
-import userRoutes from "./routes/user.routes.js"
+import authRoutes from "./routes/auth.routes.js"
 import productsRoutes from "./routes/product.routes.js"
 
 const app = express();
 app.use(express.json());
 
-app.use("/api/user", userRoutes);
+app.use("/api/auth", authRoutes);
 app.use("/api/products", productsRoutes)
 
 const PORT = process.env.PORT || 8000;
